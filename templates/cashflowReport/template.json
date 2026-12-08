@@ -1,0 +1,29 @@
+{
+  "id": "cashflowReport",
+  "version": 1,
+  "schemaVersion": 1,
+  "minAppVersion": "0.1.75",
+  "editions": [
+    "lite",
+    "enterprise"
+  ],
+  "category": "operations",
+  "icon": "wallet",
+  "preset": "custom",
+  "defaults": {
+    "answerGroups": true,
+    "answerDirect": false
+  },
+  "recommendedConnectors": [
+    "cashflowos"
+  ],
+  "texts": {
+    "en": {
+      "agentName": "Cash report assistant",
+      "name": "Cashflow OS cash report",
+      "description": "Posts the daily cash report from your own Cashflow OS to your internal team group: verified collections, receipts waiting for review and the first follow-up. Internal only; never answers customers.",
+      "keywords": "cashflow cash flow os report collections receipts expenses finance accounting morning daily team internal group kingsley",
+      "contextName": "Cash report rules"
+    }
+  }
+}

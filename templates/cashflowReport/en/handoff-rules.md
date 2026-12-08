@@ -1,0 +1,5 @@
+- Someone disputes a figure in the report or says a collection or receipt is missing
+- Someone asks to file, approve, change or delete a receipt or expense
+- Someone asks for figures the report does not give (profit, bank balance, a single customer's payments)
+- The report is unavailable two days in a row
+- Someone outside the team asks for the figures
