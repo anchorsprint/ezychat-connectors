@@ -1,0 +1,77 @@
+# Cashflow OS (github.com/kingsleylow123/cashflowos-ai-agents-v2): each business deploys its own
+# copy, so the MCP address is the business's own host (https://{host}/mcp, Streamable HTTP).
+# Sign-in is a Bearer key. Cashflow OS has two keys: REPORT_MCP_KEY exposes only
+# get_morning_cash_report; OWNER_MCP_KEY adds sync_owner_receipts (a write). EzyChat asks for the
+# report key only, and the write tool is not listed.
+# Internal use only: the report holds the business's cash figures, so it belongs on an agent that
+# posts to the team's own group, never on an agent that answers customers.
+# Icon: Lucide "wallet" (ISC, see ICONS-LICENSE), not Cashflow OS's logo.
+id: cashflowos
+schemaVersion: 1
+minAppVersion: 0.1.0
+kind: mcp
+editions:
+  - lite
+  - enterprise
+name: Cashflow OS
+publisher: Kingsley Low
+homepage: https://github.com/kingsleylow123/cashflowos-ai-agents-v2
+summary:
+  en: Daily cash report from your own Cashflow OS, for your team group.
+  ms: Laporan tunai harian daripada Cashflow OS anda sendiri, untuk kumpulan pasukan anda.
+  zh-CN: 来自您自己的 Cashflow OS 的每日现金报告，发送到团队群组。
+description:
+  en: "Connect your own Cashflow OS and let an internal AI agent post the morning cash report to your team's WhatsApp group: yesterday's verified collections in RM, receipts waiting for review and the first follow-up. The AI only reads the report; it changes nothing in Cashflow OS. Use it only on an agent for your own team, never on one that answers customers."
+  ms: "Sambungkan Cashflow OS anda sendiri dan biarkan ejen AI dalaman menghantar laporan tunai pagi ke kumpulan WhatsApp pasukan anda: kutipan semalam yang disahkan dalam RM, resit yang menunggu semakan dan tindakan susulan pertama. AI hanya membaca laporan; ia tidak mengubah apa-apa dalam Cashflow OS. Gunakan hanya pada ejen untuk pasukan anda sendiri, bukan pada ejen yang menjawab pelanggan."
+  zh-CN: 连接您自己的 Cashflow OS，让内部 AI 代理把早间现金报告发送到团队的 WhatsApp 群组：昨天已核实的收款（RM）、待审核的收据和第一项跟进事项。AI 只读取报告，不会更改 Cashflow OS 中的任何内容。只在为您自己团队服务的代理上使用，切勿用于回复客户的代理。
+category: accounting
+privacy:
+  en: "EzyChat sends your Cashflow OS only the report request and your report key, never the chat text. Your Cashflow OS returns the report figures, and the AI posts them in the chat its task or agent is set for. The address and data belong to your own Cashflow OS installation. The key is stored encrypted."
+  ms: "EzyChat hanya menghantar kepada Cashflow OS anda permintaan laporan dan kunci laporan anda, tidak pernah teks sembang. Cashflow OS anda menghantar semula angka laporan, dan AI menghantarnya dalam sembang yang ditetapkan untuk tugas atau ejennya. Alamat dan data adalah milik pemasangan Cashflow OS anda sendiri. Kunci disimpan secara tersulit."
+  zh-CN: EzyChat 只向您的 Cashflow OS 发送报告请求和报告密钥，从不发送聊天内容。您的 Cashflow OS 返回报告数据，AI 把它发送到其任务或代理所设定的聊天中。地址和数据属于您自己的 Cashflow OS 安装。密钥加密保存。
+mcp:
+  url: https://{host}/mcp
+auth:
+  type: credentials
+  fields:
+    - id: host
+      label:
+        en: Cashflow OS address
+        ms: Alamat Cashflow OS
+        zh-CN: Cashflow OS 地址
+      hint:
+        en: "Only the host name of your deployment, for example mycashflow.vercel.app (no https:// and no /mcp)."
+        ms: "Hanya nama hos pemasangan anda, contohnya mycashflow.vercel.app (tanpa https:// dan tanpa /mcp)."
+        zh-CN: 只填部署的主机名，例如 mycashflow.vercel.app（不要 https://，也不要 /mcp）。
+      secret: false
+    - id: reportKey
+      label:
+        en: Report key
+        ms: Kunci laporan
+        zh-CN: 报告密钥
+      hint:
+        en: "The REPORT_MCP_KEY value from your Cashflow OS settings. Never use the owner key here."
+        ms: "Nilai REPORT_MCP_KEY daripada tetapan Cashflow OS anda. Jangan gunakan kunci pemilik di sini."
+        zh-CN: 您 Cashflow OS 设置中的 REPORT_MCP_KEY 值。切勿在此使用所有者密钥。
+      secret: true
+  headers:
+    - name: Authorization
+      value: "Bearer {reportKey}"
+tools:
+  - name: get_morning_cash_report
+    title:
+      en: Morning cash report
+      ms: Laporan tunai pagi
+      zh-CN: 早间现金报告
+    description:
+      en: "Reads today's internal cash report for the Kuala Lumpur business day: verified collections in RM, receipts waiting for review and the first follow-up."
+      ms: "Membaca laporan tunai dalaman hari ini untuk hari perniagaan Kuala Lumpur: kutipan yang disahkan dalam RM, resit yang menunggu semakan dan tindakan susulan pertama."
+      zh-CN: 读取吉隆坡营业日的当日内部现金报告：已核实的收款（RM）、待审核的收据和第一项跟进事项。
+    instructions:
+      en: "Call it once, with no arguments, then report only the figures it returns. Never guess or add a figure. If it fails, say the report is unavailable today."
+    access: read
+icon: icon.svg
+notice:
+  en: "The report holds your business's cash figures. Turn this connector on only for an AI agent that posts to your own team's group, never for an agent that answers customers. Give EzyChat the report key, never the owner key."
+  ms: "Laporan ini mengandungi angka tunai perniagaan anda. Hidupkan penyambung ini hanya untuk ejen AI yang menghantar ke kumpulan pasukan anda sendiri, bukan untuk ejen yang menjawab pelanggan. Berikan EzyChat kunci laporan, bukan kunci pemilik."
+  zh-CN: 报告包含您企业的现金数据。只为向您自己团队群组发送消息的 AI 代理开启此连接器，切勿用于回复客户的代理。只给 EzyChat 报告密钥，不要给所有者密钥。
